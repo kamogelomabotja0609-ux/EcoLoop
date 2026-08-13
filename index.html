@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EcoLoop Founder Dashboard 🌱</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Quicksand:wght@400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --green: #4f8f65;
+    --dark-green: #285a3b;
+    --light-green: #dff1df;
+    --cream: #fffdf4;
+    --yellow: #f4d96b;
+    --text: #31513d;
+    --white: rgba(255,255,255,.88);
+}
+
+body {
+    min-height: 100vh;
+
+    background:
+        radial-gradient(circle at 10% 10%, rgba(255,255,255,.65) 0 5px, transparent 6px),
+        radial-gradient(circle at 85% 25%, rgba(255,255,255,.45) 0 7px, transparent 8px),
+        radial-gradient(circle at 20% 85%, rgba(255,255,255,.4) 0 6px, transparent 7px),
+        linear-gradient(135deg, #dff1df, #f8f3bd, #d6ebc8);
+
+    background-size:
+        150px 150px,
+        190px 190px,
+        170px 170px,
+        100% 100%;
+
+    font-family: "Quicksand", sans-serif;
+    color: var(--text);
+
+    padding: 25px;
+}
+
+/* -------------------------
+   FLOATING LEAVES
+------------------------- */
+
+.leaf {
+    position: fixed;
+    font-size: 2rem;
+    opacity: .65;
+    pointer-events: none;
+    animation: floatLeaf 6s ease-in-out infinite;
+}
+
+.leaf.one {
+    top: 8%;
+    left: 5%;
+}
+
+.leaf.two {
+    top: 20%;
+    right: 7%;
+    animation-delay: 1s;
+}
+
+.leaf.three {
+    bottom: 12%;
+    left: 8%;
+    animation-delay: 2s;
+}
+
+.leaf.four {
+    bottom: 8%;
+    right: 10%;
+    animation-delay: 3s;
+}
+
+@keyframes floatLeaf {
+    0%,100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-18px) rotate(8deg);
+    }
+}
+
+/* -------------------------
+   MAIN CONTAINER
+------------------------- */
+
+.container {
+    width: 94%;
+    max-width: 1000px;
+    margin: auto;
+
+    background: rgba(255,255,255,.55);
+
+    border: 2px solid rgba(255,255,255,.7);
+
+    border-radius: 35px;
+
+    box-shadow:
+        0 25px 70px rgba(55,100,65,.18),
+        inset 0 0 40px rgba(255,255,255,.35);
+
+    backdrop-filter: blur(12px);
+
+    overflow: hidden;
+}
+
+/* -------------------------
+   HEADER
+------------------------- */
+
+header {
+    text-align: center;
+
+    padding: 55px 25px 40px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.55),
+            rgba(224,241,212,.65)
+        );
+
+    border-bottom: 2px solid rgba(255,255,255,.7);
+}
+
+.logo {
+    font-size: 4rem;
+
+    animation:
+        logoFloat 3s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+
+    0%,100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+
+}
+
+h1 {
+    font-family: "Patrick Hand", cursive;
+
+    font-size: clamp(3rem, 8vw, 5.5rem);
+
+    color: var(--dark-green);
+
+    text-shadow:
+        2px 3px 0 rgba(244,217,107,.55);
+
+    margin-top: 10px;
+}
+
+.subtitle {
+    font-size: 1.15rem;
+
+    max-width: 700px;
+
+    margin: 15px auto 0;
+
+    line-height: 1.7;
+}
+
+/* -------------------------
+   CONTENT
+------------------------- */
+
+.content {
+    padding: 30px;
+}
+
+section {
+    margin-bottom: 35px;
+
+    background: var(--white);
+
+    border-radius: 28px;
+
+    padding: 28px;
+
+    box-shadow:
+        0 10px 30px rgba(55,100,65,.10);
+
+    border: 2px solid rgba(255,255,255,.75);
+}
+
+h2 {
+    font-family: "Patrick Hand", cursive;
+
+    color: var(--dark-green);
+
+    font-size: 2.4rem;
+
+    margin-bottom: 15px;
+}
+
+h3 {
+    font-family: "Patrick Hand", cursive;
+
+    color: var(--green);
+
+    font-size: 1.8rem;
+
+    margin: 20px 0 10px;
+}
+
+p {
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+strong {
+    color: var(--dark-green);
+}
+
+/* -------------------------
+   BIG IDEA
+------------------------- */
+
+.big-idea {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(223,241,223,.9),
+            rgba(255,249,195,.85)
+        );
+
+    text-align: center;
+}
+
+.big-idea .quote {
+    font-family: "Patrick Hand", cursive;
+
+    font-size: 1.7rem;
+
+    color: var(--dark-green);
+
+    margin: 20px auto;
+
+    max-width: 700px;
+}
+
+/* -------------------------
+   ROADMAP
+------------------------- */
+
+.timeline {
+    display: grid;
+
+    gap: 18px;
+}
+
+.week {
+    padding: 22px;
+
+    border-radius: 22px;
+
+    background: #f7fbf3;
+
+    border-left: 7px solid var(--green);
+
+    transition: .25s;
+}
+
+.week:hover {
+    transform: translateX(5px);
+}
+
+.week-title {
+    font-family: "Patrick Hand", cursive;
+
+    font-size: 1.7rem;
+
+    color: var(--dark-green);
+
+    margin-bottom: 8px;
+}
+
+.week ul {
+    padding-left: 22px;
+
+    line-height: 1.8;
+}
+
+/* -------------------------
+   CHECKLIST
+------------------------- */
+
+.checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    padding: 13px;
+
+    border-radius: 15px;
+
+    background: #f8fbf6;
+
+    transition: .2s;
+}
+
+.check-item:hover {
+    background: #eef7e9;
+}
+
+.check-item input {
+    margin-top: 5px;
+
+    accent-color: var(--green);
+
+    width: 18px;
+    height: 18px;
+}
+
+.check-item label {
+    line-height: 1.5;
+
+    cursor: pointer;
+}
+
+/* -------------------------
+   RESOURCE CARDS
+------------------------- */
+
+.resources {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+
+    gap: 15px;
+}
+
+.resource {
+    padding: 20px;
+
+    border-radius: 20px;
+
+    background: #f7fbf3;
+
+    border: 2px solid #e5efdc;
+}
+
+.resource h4 {
+    font-family: "Patrick Hand", cursive;
+
+    font-size: 1.5rem;
+
+    color: var(--green);
+
+    margin-bottom: 8px;
+}
+
+.resource ul {
+    padding-left: 18px;
+
+    line-height: 1.8;
+}
+
+/* -------------------------
+   QUESTION VAULT
+------------------------- */
+
+textarea {
+    width: 100%;
+
+    min-height: 150px;
+
+    padding: 18px;
+
+    border-radius: 20px;
+
+    border: 2px dashed #9fbd91;
+
+    background: #fffef7;
+
+    resize: vertical;
+
+    outline: none;
+
+    font-family: "Quicksand", sans-serif;
+
+    color: var(--text);
+
+    font-size: 1rem;
+
+    line-height: 1.6;
+}
+
+textarea:focus {
+    border-color: var(--green);
+
+    box-shadow:
+        0 0 0 4px rgba(79,143,101,.10);
+}
+
+/* -------------------------
+   PROGRESS
+------------------------- */
+
+.progress-box {
+    margin-top: 20px;
+}
+
+.progress-bar {
+    width: 100%;
+
+    height: 18px;
+
+    border-radius: 20px;
+
+    background: #e5eadf;
+
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #6ba47a,
+            #d8c85d
+        );
+
+    transition: width .4s ease;
+}
+
+.progress-text {
+    text-align: center;
+
+    margin-top: 10px;
+
+    font-weight: 700;
+}
+
+/* -------------------------
+   PHASE CARDS
+------------------------- */
+
+.phase {
+    padding: 25px;
+
+    border-radius: 25px;
+
+    margin-bottom: 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f9fcf5,
+            #fffbea
+        );
+
+    border: 2px solid #e6eedc;
+}
+
+.phase-number {
+    font-family: "Patrick Hand", cursive;
+
+    color: var(--green);
+
+    font-size: 1.4rem;
+}
+
+.phase h3 {
+    margin-top: 5px;
+}
+
+/* -------------------------
+   PITCH BOX
+------------------------- */
+
+.pitch {
+    background:
+        linear-gradient(
+            135deg,
+            #315f43,
+            #4f8f65
+        );
+
+    color: white;
+}
+
+.pitch h2,
+.pitch strong {
+    color: white;
+}
+
+.pitch .quote {
+    font-family: "Patrick Hand", cursive;
+
+    font-size: 1.6rem;
+
+    line-height: 1.5;
+
+    margin-top: 15px;
+}
+
+/* -------------------------
+   PRAYER
+------------------------- */
+
+.prayer {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,253,220,.9),
+            rgba(235,246,226,.9)
+        );
+}
+
+.prayer-box {
+    padding: 20px;
+
+    border-radius: 20px;
+
+    background: rgba(255,255,255,.75);
+
+    font-family: "Patrick Hand", cursive;
+
+    font-size: 1.3rem;
+
+    line-height: 1.7;
+
+    margin-top: 15px;
+}
+
+/* -------------------------
+   BUTTON
+------------------------- */
+
+button {
+    border: none;
+
+    border-radius: 50px;
+
+    padding: 13px 25px;
+
+    margin-top: 15px;
+
+    background: var(--green);
+
+    color: white;
+
+    font-family: "Patrick Hand", cursive;
+
+    font-size: 1.2rem;
+
+    cursor: pointer;
+
+    transition: .25s;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.03);
+
+    box-shadow:
+        0 8px 20px rgba(55,100,65,.18);
+}
+
+/* -------------------------
+   FOOTER
+------------------------- */
+
+footer {
+    text-align: center;
+
+    padding: 30px;
+
+    font-family: "Patrick Hand", cursive;
+
+    font-size: 1.4rem;
+
+    color: var(--dark-green);
+}
+
+/* -------------------------
+   MOBILE
+------------------------- */
+
+@media(max-width:600px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .content {
+        padding: 15px;
+    }
+
+    section {
+        padding: 20px;
+    }
+
+    header {
+        padding: 40px 20px 30px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="leaf one">🌿</div>
+<div class="leaf two">🍃</div>
+<div class="leaf three">🌱</div>
+<div class="leaf four">🌼</div>
+
+<div class="container">
+
+<header>
+
+    <div class="logo">🌱</div>
+
+    <h1>EcoLoop</h1>
+
+    <p class="subtitle">
+        My Founder Learning & Building Journey
+        <br>
+        <strong>Learn. Build. Test. Pitch. Grow.</strong>
+    </p>
+
+</header>
+
+<div class="content">
+
+<!-- =========================
+     BIG IDEA
+========================== -->
+
+<section class="big-idea">
+
+<h2>🌍 The Big Idea</h2>
+
+<p class="quote">
+
+"What if environmental engagement didn't just
+tell people what they should do —
+but actually gave them a reason to come back,
+participate, learn and change?"
+
+</p>
+
+<p>
+EcoLoop is an environmental innovation idea
+that explores how technology, personalisation,
+interactive experiences and behavioural engagement
+could help people connect with environmental action.
+</p>
+
+<p>
+<strong>
+This is a prototype.
+It does not need to be perfect yet.
+It needs to be tested.
+</strong>
+</p>
+
+</section>
+
+
+<!-- =========================
+     IMPORTANT PHILOSOPHY
+========================== -->
+
+<section class="pitch">
+
+<h2>🚀 The EcoLoop Rule</h2>
+
+<p class="quote">
+
+"I do NOT need to know everything before I pitch."
+
+</p>
+
+<p>
+I will continue learning while I build.
+I will continue researching while I test.
+I will continue improving after I submit.
+</p>
+
+<p>
+The goal is not to pretend that EcoLoop is finished.
+The goal is to show that there is a problem,
+a thoughtful solution,
+a working prototype,
+and a reason to believe it could become something bigger.
+</p>
+
+</section>
+
+
+<!-- =========================
+     30 DAY TIMELINE
+========================== -->
+
+<section>
+
+<h2>📅 My First 30 Days</h2>
+
+<div class="timeline">
+
+<div class="week">
+
+<div class="week-title">
+🌍 WEEK 1 — Understand the Problem
+</div>
+
+<ul>
+
+<li>Learn climate change basics.</li>
+<li>Learn pollution and waste basics.</li>
+<li>Learn biodiversity basics.</li>
+<li>Learn water and energy basics.</li>
+<li>Learn sustainability.</li>
+<li>Learn circular economy.</li>
+<li>Learn environmental behaviour.</li>
+<li>Write down everything that surprises me.</li>
+
+</ul>
+
+</div>
+
+
+<div class="week">
+
+<div class="week-title">
+🧠 WEEK 2 — Understand Human Behaviour
+</div>
+
+<ul>
+
+<li>Learn about habits.</li>
+<li>Learn motivation.</li>
+<li>Learn incentives.</li>
+<li>Learn social influence.</li>
+<li>Learn gamification.</li>
+<li>Ask why people know something is harmful but still do it.</li>
+<li>Read <em>Start With Why</em>.</li>
+<li>Start developing EcoLoop's "why".</li>
+
+</ul>
+
+</div>
+
+
+<div class="week">
+
+<div class="week-title">
+💻 WEEK 3 — Build & Test
+</div>
+
+<ul>
+
+<li>Learn what an MVP is.</li>
+<li>Learn basic user research.</li>
+<li>Learn how to conduct user interviews.</li>
+<li>Build/refine the EcoLoop prototype.</li>
+<li>Document what works.</li>
+<li>Document what fails.</li>
+<li>Write down questions.</li>
+<li>Start small experiments.</li>
+
+</ul>
+
+</div>
+
+
+<div class="week">
+
+<div class="week-title">
+🎤 WEEK 4 — Learn to Pitch
+</div>
+
+<ul>
+
+<li>Practise explaining EcoLoop in 60 seconds.</li>
+<li>Practise a 3-minute pitch.</li>
+<li>Practise a 5-minute pitch.</li>
+<li>Record myself speaking.</li>
+<li>Watch myself back.</li>
+<li>Practise answering difficult questions.</li>
+<li>Remove unnecessary jargon.</li>
+<li>Submit the prototype to opportunities.</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     LEARNING PHASES
+========================== -->
+
+<section>
+
+<h2>🗺️ EcoLoop Learning Roadmap</h2>
+
+
+<div class="phase">
+
+<div class="phase-number">
+PHASE 0
+</div>
+
+<h3>🌱 Understand What I'm Building</h3>
+
+<p>
+Before anything else, I need to understand the problem
+EcoLoop is actually trying to solve.
+</p>
+
+<div class="checklist">
+
+<div class="check-item">
+<input type="checkbox" id="p0a">
+<label for="p0a">Define the environmental problem.</label>
+</div>
+
+<div class="check-item">
+<input type="checkbox" id="p0b">
+<label for="p0b">Define who experiences the problem.</label>
+</div>
+
+<div class="check-item">
+<input type="checkbox" id="p0c">
+<label for="p0c">Research existing solutions.</label>
+</div>
+
+<div class="check-item">
+<input type="checkbox" id="p0d">
+<label for="p0d">Identify what might be missing.</label>
+</div>
+
+<div class="check-item">
+<input type="checkbox" id="p0e">
+<label for="p0e">Explain EcoLoop simply.</label>
+</div>
+
+</div>
+
+</div>
+
+
+<div class="phase">
+
+<div class="phase-number">
+PHASE 1
+</div>
+
+<h3>🌍 Environmental Knowledge</h3>
+
+<p>
+I do not need to become an environmental scientist.
+I need enough knowledge to understand the problems
+EcoLoop is interacting with.
+</p>
+
+<div class="checklist">
+
+<div class="check-item">
+<input type="checkbox" id="p1a">
+<label for="p1a">Climate change.</label>
+</div>
+
+<div class="check-item">
+<input type="checkbox" id="p1b">
+<label for="p1b">Waste.</label>
+</div>
+
+<div class="check-item">
+<input type="checkbox" id="p1c">
+<label for="p1c">Pollution.</label>
+</div>
+
+<div class="check-item">
+<input type="checkbox" id="p1d">
+<label for="p1d">Biodiversity.</label>
+</div>
+
+<div class="check-item">
+<input type="checkbox" id="p1e">
+<label for="p1e">Water.</label>
+</div>
+
+<div class="check-item">
+<input type="checkbox" id="p1f">
+<label for="p1f">Energy.</label>
+</div>
+
+<div class="check-item">
+<input type="checkbox" id="p1g">
+<label for="p1g">Sustainability.</label>
+</div>
+
+<div class="check-item">
+<input type="checkbox" id="p1h">
+<label for="p1h">Circular economy.</label>
+</div>
+
+</div>
+
+</div>
+
+
+<div class="phase">
+
+<div class="phase-number">
+PHASE 2
+</div>
+
+<h3>🧠 Behaviour & Human Psychology</h3>
+
+<p>
+The deeper question:
+Why don't people automatically change their behaviour
+when they learn something is environmentally harmful?
+</p>
+
+<div class="checklist">
+
+<div class="check-item">
+<input type="checkbox" id="p2a">
+<label for="p2a">Learn about habits.</label>
+</div>
+
+<div class="check-item">
+<input type="checkbox" id="p2b">
+<label for="p2b">Learn about motivation.</label>
+</div>
+
+<div class="check-item">
+<input type="checkbox" id="p2c">
+<label for="p2c">Learn about incentives.</label>
+</div>
+
+<div class="check-item">
+<input type="checkbox" id="p2d">
+<label for="p2d">Learn about social influence.</label>
+</div>
+
+<div class="check-item">
+<input type="checkbox" id="p2e">
+<label for="p2e">Learn about gamification.</label>
+</div>
+
+</div>
+
+</div>
+
+
+<div class="phase">
+
+<div class="phase-number">
+PHASE 3
+</div>
+
+<h3>💻 Product & Technology</h3>
+
+<div class="checklist">
+
+<div class="check-item">
+<input type="checkbox" id="p3a">
+<label for="p3a">Understand MVPs.</label>
+</div>
+
+<div class="check-item">
+<input type="checkbox" id="p3b">
+<label for="p3b">Learn user research.</label>
+</div>
+
+<div class="check-item">
+<input type="checkbox" id="p3c">
+<label for="p3c">Learn prototyping.</label>
+</div>
+
+<div class="check-item">
+<input type="checkbox" id="p3d">
+<label for="p3d">Test the prototype.</label>
+</div>
+
+<div class="check-item">
+<input type="checkbox" id="p3e">
+<label for="p3e">Collect feedback.</label>
+</div>
+
+</div>
+
+</div>
+
+
+<div class="phase">
+
+<div class="phase-number">
+PHASE 4
+</div>
+
+<h3>💼 Business</h3>
+
+<div class="checklist">
+
+<div class="check-item">
+<input type="checkbox" id="p4a">
+<label for="p4a">Identify the customer.</label>
+</div>
+
+<div class="check-item">
+<input type="checkbox" id="p4b">
+<label for="p4b">Identify who pays.</label>
+</div>
+
+<div class="check-item">
+<input type="checkbox" id="p4c">
+<label for="p4c">Understand the value proposition.</label>
+</div>
+
+<div class="check-item">
+<input type="checkbox" id="p4d">
+<label for="p4d">Research competitors.</label>
+</div>
+
+<div class="check-item">
+<input type="checkbox" id="p4e">
+<label for="p4e">Explore possible revenue models.</label>
+</div>
+
+</div>
+
+</div>
+
+
+<div class="phase">
+
+<div class="phase-number">
+PHASE 5
+</div>
+
+<h3>🎤 Communication & Leadership</h3>
+
+<div class="checklist">
+
+<div class="check-item">
+<input type="checkbox" id="p5a">
+<label for="p5a">Practise speaking clearly.</label>
+</div>
+
+<div class="check-item">
+<input type="checkbox" id="p5b">
+<label for="p5b">Record myself speaking.</label>
+</div>
+
+<div class="check-item">
+<input type="checkbox" id="p5c">
+<label for="p5c">Practise answering questions.</label>
+</div>
+
+<div class="check-item">
+<input type="checkbox" id="p5d">
+<label for="p5d">Learn leadership.</label>
+</div>
+
+<div class="check-item">
+<input type="checkbox" id="p5e">
+<label for="p5e">Learn negotiation.</label>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     BOOKS
+========================== -->
+
+<section>
+
+<h2>📚 My First Books</h2>
+
+<div class="resources">
+
+<div class="resource">
+
+<h4>🌍 Drawdown</h4>
+
+<p>
+<strong>Paul Hawken</strong>
+</p>
+
+<p>
+Focus: climate solutions.
+</p>
+
+</div>
+
+
+<div class="resource">
+
+<h4>💡 Start With Why</h4>
+
+<p>
+<strong>Simon Sinek</strong>
+</p>
+
+<p>
+Focus: purpose and communication.
+</p>
+
+</div>
+
+
+<div class="resource">
+
+<h4>👑 Dare to Lead</h4>
+
+<p>
+<strong>Brené Brown</strong>
+</p>
+
+<p>
+Focus: courage and leadership.
+</p>
+
+</div>
+
+
+<div class="resource">
+
+<h4>⏰ 7 Habits</h4>
+
+<p>
+<strong>Stephen Covey</strong>
+</p>
+
+<p>
+Focus: discipline and effectiveness.
+</p>
+
+</div>
+
+
+<div class="resource">
+
+<h4>🌱 Silent Spring</h4>
+
+<p>
+<strong>Rachel Carson</strong>
+</p>
+
+<p>
+Focus: environmental history.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     PODCASTS + YOUTUBE
+========================== -->
+
+<section>
+
+<h2>🎧 Things To Listen To & Watch</h2>
+
+<div class="resources">
+
+<div class="resource">
+
+<h4>🎧 Podcasts</h4>
+
+<ul>
+
+<li>TED Climate</li>
+
+<li>TED Talks Daily</li>
+
+<li>Environmental innovation podcasts</li>
+
+<li>Startup founder interviews</li>
+
+<li>Climate-tech conversations</li>
+
+</ul>
+
+</div>
+
+
+<div class="resource">
+
+<h4>📺 Environmental Searches</h4>
+
+<ul>
+
+<li>Climate change explained</li>
+
+<li>Circular economy explained</li>
+
+<li>Waste management explained</li>
+
+<li>Environmental behaviour</li>
+
+<li>Sustainability explained</li>
+
+<li>Climate solutions</li>
+
+</ul>
+
+</div>
+
+
+<div class="resource">
+
+<h4>💼 Startup Searches</h4>
+
+<ul>
+
+<li>How to validate a startup</li>
+
+<li>How to build an MVP</li>
+
+<li>How to conduct user interviews</li>
+
+<li>How investors evaluate startups</li>
+
+<li>How to pitch a startup</li>
+
+</ul>
+
+</div>
+
+
+<div class="resource">
+
+<h4>🎤 Speaking Searches</h4>
+
+<ul>
+
+<li>Public speaking for beginners</li>
+
+<li>How to speak clearly</li>
+
+<li>How to answer difficult questions</li>
+
+<li>How to structure a presentation</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     QUESTION VAULT
+========================== -->
+
+<section>
+
+<h2>❓ EcoLoop Question Vault</h2>
+
+<p>
+Every time I think "Wait..." I write it down.
+I don't need to know the answer immediately.
+</p>
+
+<h3>🌍 Environment</h3>
+
+<ul>
+<li>What environmental behaviour are we actually trying to change?</li>
+<li>Why don't people change?</li>
+<li>Is the problem awareness or behaviour?</li>
+<li>Which environmental problems are most suitable for EcoLoop?</li>
+<li>What does South Africa specifically struggle with?</li>
+<li>What changes internationally?</li>
+</ul>
+
+
+<h3>👥 Users</h3>
+
+<ul>
+<li>Who uses EcoLoop?</li>
+<li>Why would they return?</li>
+<li>What makes them care?</li>
+<li>What makes them stop using it?</li>
+</ul>
+
+
+<h3>💻 Technology</h3>
+
+<ul>
+<li>What should be automated?</li>
+<li>What should AI do?</li>
+<li>What should AI NOT do?</li>
+<li>What data do we need?</li>
+<li>What data should we never collect?</li>
+</ul>
+
+
+<h3>📊 Impact</h3>
+
+<ul>
+<li>How do we prove EcoLoop works?</li>
+<li>What does success look like?</li>
+<li>Can we measure behaviour change?</li>
+</ul>
+
+
+<h3>💰 Business</h3>
+
+<ul>
+<li>Who pays?</li>
+<li>Why would they pay?</li>
+<li>How much would they pay?</li>
+<li>Could schools pay?</li>
+<li>Could companies pay?</li>
+<li>Could governments pay?</li>
+</ul>
+
+
+<textarea id="questionVault"
+placeholder="Write your questions here..."></textarea>
+
+</section>
+
+
+<!-- =========================
+     DON'T KNOW YET
+========================== -->
+
+<section>
+
+<h2>🚨 Things I Don't Know Yet</h2>
+
+<p>
+This is NOT a failure list.
+This is a research list.
+</p>
+
+<textarea id="dontKnow"
+placeholder="Example:
+
+I don't know which environmental problem EcoLoop should initially focus on.
+
+I don't know what behaviour-change metric we should use.
+
+I don't know whether schools would pay.
+
+I don't know what competitors already exist.
+
+I don't know whether users would return.
+
+I don't know yet..."></textarea>
+
+</section>
+
+
+<!-- =========================
+     EXPERIMENTS
+========================== -->
+
+<section>
+
+<h2>🧪 EcoLoop Experiments</h2>
+
+<p>
+EcoLoop doesn't need to be perfect.
+It needs to be tested.
+</p>
+
+<div class="checklist">
+
+<div class="check-item">
+<input type="checkbox" id="exp1">
+<label for="exp1">
+Experiment 001 — Does personalisation increase environmental engagement?
+</label>
+</div>
+
+<div class="check-item">
+<input type="checkbox" id="exp2">
+<label for="exp2">
+Experiment 002 — Does changing the experience increase return visits?
+</label>
+</div>
+
+<div class="check-item">
+<input type="checkbox" id="exp3">
+<label for="exp3">
+Experiment 003 — Do people complete environmental challenges more often when presented as stories?
+</label>
+</div>
+
+</div>
+
+<textarea id="experiments"
+placeholder="Add future experiments here...
+
+Question:
+What are we testing?
+Who are we testing with?
+What happened?
+What did we learn?
+What changes next?"></textarea>
+
+</section>
+
+
+<!-- =========================
+     SPEAKING TRAINING
+========================== -->
+
+<section>
+
+<h2>🎤 Founder Speaking Practice</h2>
+
+<p>
+Record myself answering each question.
+Watch it back.
+Improve.
+Repeat.
+</p>
+
+<div class="checklist">
+
+<div class="check-item">
+<input type="checkbox" id="s1">
+<label for="s1">What is EcoLoop?</label>
+</div>
+
+<div class="check-item">
+<input type="checkbox" id="s2">
+<label for="s2">What problem are you solving?</label>
+</div>
+
+<div class="check-item">
+<input type="checkbox" id="s3">
+<label for="s3">Why does the problem matter?</label>
+</div>
+
+<div class="check-item">
+<input type="checkbox" id="s4">
+<label for="s4">Who uses EcoLoop?</label>
+</div>
+
+<div class="check-item">
+<input type="checkbox" id="s5">
+<label for="s5">How does EcoLoop make money?</label>
+</div>
+
+<div class="check-item">
+<input type="checkbox" id="s6">
+<label for="s6">How do you measure impact?</label>
+</div>
+
+<div class="check-item">
+<input type="checkbox" id="s7">
+<label for="s7">Why should we fund you?</label>
+</div>
+
+<div class="check-item">
+<input type="checkbox" id="s8">
+<label for="s8">Why could EcoLoop work internationally?</label>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     PITCH PLAN
+========================== -->
+
+<section class="pitch">
+
+<h2>🚀 My Pitch Plan</h2>
+
+<p>
+I will NOT wait until I know everything.
+</p>
+
+<p>
+My goal is:
+</p>
+
+<p class="quote">
+
+Prototype → Questions → Basic research → Pitch → Learn → Improve → Pitch again.
+
+</p>
+
+<p>
+The learning continues after submission.
+</p>
+
+<p>
+I am allowed to be early.
+I am allowed to be nervous.
+I am allowed to say "I don't know yet."
+</p>
+
+<p>
+<strong>
+What matters is showing that I have thought deeply about
+the problem and that EcoLoop has potential worth exploring.
+</strong>
+</p>
+
+</section>
+
+
+<!-- =========================
+     PRAYER
+========================== -->
+
+<section class="prayer">
+
+<h2>🙏🏾 EcoLoop Prayer Journal</h2>
+
+<div class="prayer-box">
+
+<strong>Before studying:</strong>
+
+<br><br>
+
+"Lord, give me discipline to learn what I need to learn,
+humility to admit what I don't know,
+and wisdom to know the difference."
+
+</div>
+
+
+<div class="prayer-box">
+
+<strong>Before pitching:</strong>
+
+<br><br>
+
+"Lord, calm my heart.
+Help me communicate clearly and honestly.
+Let me not be consumed by impressing people,
+but by serving the purpose You've placed before me."
+
+</div>
+
+
+<div class="prayer-box">
+
+<strong>When something doesn't work:</strong>
+
+<br><br>
+
+"Lord, help me learn from this instead of being discouraged by it."
+
+</div>
+
+
+<div class="prayer-box">
+
+<strong>When something works:</strong>
+
+<br><br>
+
+"Thank You.
+Keep me humble."
+
+</div>
+
+
+<textarea id="prayers"
+placeholder="Write your own prayers here..."></textarea>
+
+</section>
+
+
+<!-- =========================
+     VISION
+========================== -->
+
+<section class="big-idea">
+
+<h2>🌍 La La Land — The Vision</h2>
+
+<p class="quote">
+
+"What if I build EcoLoop while I'm still a student?"
+
+</p>
+
+<p>
+What if I pitch while I'm 20?
+</p>
+
+<p>
+What if someone says,
+"We want to know more"?
+</p>
+
+<p>
+What if I get invited to an international programme?
+</p>
+
+<p>
+What if I travel, learn, meet people and represent my idea?
+</p>
+
+<p>
+What if I come home and go straight back to class?
+😂
+</p>
+
+<p>
+What if I become a better student because I want to become
+a better founder?
+</p>
+
+<p>
+What if this is only the beginning?
+</p>
+
+</section>
+
+
+<!-- =========================
+     PROGRESS
+========================== -->
+
+<section>
+
+<h2>📊 My EcoLoop Progress</h2>
+
+<div class="progress-box">
+
+<div class="progress-bar">
+
+<div class="progress-fill" id="progressFill"></div>
+
+</div>
+
+<div class="progress-text" id="progressText">
+0% complete
+</div>
+
+</div>
+
+<button onclick="updateProgress()">
+Update Progress 🌱
+</button>
+
+</section>
+
+
+<!-- =========================
+     NOTES
+========================== -->
+
+<section>
+
+<h2>📝 Founder Notes</h2>
+
+<textarea
+id="founderNotes"
+placeholder="Ideas...
+Things I learned...
+People I want to speak to...
+Potential partners...
+Crazy ideas...
+Things I want to research...
+Things that inspired me...
+"></textarea>
+
+</section>
+
+
+</div>
+
+
+<footer>
+
+🌱 EcoLoop is allowed to start small.
+<br>
+It just has to keep growing.
+
+<br><br>
+
+Made with curiosity, courage & a little La La Land. 🌍✨
+
+</footer>
+
+</div>
+
+
+<script>
+
+/* =========================
+   LOCAL STORAGE
+========================== */
+
+const inputs = document.querySelectorAll(
+    'input[type="checkbox"], textarea'
+);
+
+inputs.forEach((input, index) => {
+
+    const key =
+        "ecoloop_" +
+        (input.id || "input_" + index);
+
+    const saved =
+        localStorage.getItem(key);
+
+    if (input.type === "checkbox") {
+
+        input.checked =
+            saved === "true";
+
+    } else {
+
+        if (saved !== null) {
+            input.value = saved;
+        }
+
+    }
+
+    input.addEventListener("change", save);
+
+    input.addEventListener("input", save);
+
+    function save() {
+
+        if (input.type === "checkbox") {
+
+            localStorage.setItem(
+                key,
+                input.checked
+            );
+
+        } else {
+
+            localStorage.setItem(
+                key,
+                input.value
+            );
+
+        }
+
+        updateProgress();
+
+    }
+
+});
+
+
+/* =========================
+   PROGRESS
+========================== */
+
+function updateProgress() {
+
+    const checkboxes =
+        document.querySelectorAll(
+            'input[type="checkbox"]'
+        );
+
+    const completed =
+        [...checkboxes]
+        .filter(box => box.checked)
+        .length;
+
+    const total =
+        checkboxes.length;
+
+    const percentage =
+        total === 0
+        ? 0
+        : Math.round(
+            (completed / total) * 100
+        );
+
+    document.getElementById(
+        "progressFill"
+    ).style.width =
+        percentage + "%";
+
+    document.getElementById(
+        "progressText"
+    ).textContent =
+        percentage + "% complete";
+
+    localStorage.setItem(
+        "ecoloop_progress",
+        percentage
+    );
+
+}
+
+
+/* INITIAL PROGRESS */
+
+updateProgress();
+
+</script>
+
+</body>
+</html>
